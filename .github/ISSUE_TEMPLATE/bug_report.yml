@@ -1,0 +1,47 @@
+name: 🐛 Bug report
+description: Something isn't working as documented.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to file a bug! Please fill in as much as you can.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, plus what you expected instead.
+      placeholder: When I POST to /v1/chat/completions with model X, I get ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Ideally a minimal curl / SDK snippet.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Prism version
+      placeholder: "1.0.0 (or git SHA)"
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: How are you running Prism?
+      options:
+        - Docker Compose
+        - Standalone (pip / uvicorn)
+        - Kubernetes / Helm
+        - Cloud (Railway / Render / Fly / other)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste any relevant log output (redact secrets & keys!).
+      render: shell

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussions & questions
+    url: https://github.com/Zshnreza/prism/discussions
+    about: Ask questions, share setups, and propose ideas here.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/Zshnreza/prism/security/advisories/new
+    about: Please report vulnerabilities privately — see SECURITY.md.
