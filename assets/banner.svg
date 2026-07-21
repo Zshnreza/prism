@@ -1,0 +1,46 @@
+<svg width="1280" height="440" viewBox="0 0 1280 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prism — the open-source LLM gateway and observability plane">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#0a0f1e"/>
+    </linearGradient>
+    <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="35%" stop-color="#4f46e5"/>
+      <stop offset="70%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="440" fill="url(#bg)"/>
+  <rect width="1280" height="440" fill="url(#glow)"/>
+
+  <!-- Prism mark: input beam refracted into a spectrum -->
+  <g transform="translate(120,150)">
+    <path d="M70 0 L140 130 L0 130 Z" fill="url(#spectrum)" opacity="0.92"/>
+    <path d="M70 0 L70 130 L0 130 Z" fill="#ffffff" opacity="0.08"/>
+    <line x1="-90" y1="70" x2="18" y2="70" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="110" y1="104" x2="230" y2="78" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+    <line x1="110" y1="104" x2="230" y2="104" stroke="#06b6d4" stroke-width="6" stroke-linecap="round"/>
+    <line x1="110" y1="104" x2="230" y2="130" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <text x="470" y="180" font-family="Inter, system-ui, sans-serif" font-size="76" font-weight="800" fill="#f8fafc">Prism</text>
+  <text x="472" y="238" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="600" fill="url(#spectrum)">The open-source LLM gateway &amp; observability plane</text>
+  <text x="472" y="286" font-family="Inter, system-ui, sans-serif" font-size="22" fill="#94a3b8">One OpenAI-compatible API · cost tracking · caching · rate limiting · fallback</text>
+
+  <g font-family="Inter, system-ui, sans-serif" font-size="18" fill="#cbd5e1">
+    <rect x="472" y="320" width="150" height="40" rx="20" fill="#111827" stroke="#1f2937"/>
+    <text x="497" y="345">OpenAI</text>
+    <rect x="636" y="320" width="170" height="40" rx="20" fill="#111827" stroke="#1f2937"/>
+    <text x="661" y="345">Anthropic</text>
+    <rect x="820" y="320" width="150" height="40" rx="20" fill="#111827" stroke="#1f2937"/>
+    <text x="845" y="345">Gemini</text>
+    <rect x="984" y="320" width="150" height="40" rx="20" fill="#111827" stroke="#1f2937"/>
+    <text x="1009" y="345">Ollama</text>
+  </g>
+</svg>
