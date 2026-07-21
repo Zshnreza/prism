@@ -182,6 +182,10 @@ The gateway is fully async (`httpx` + FastAPI), so real-world throughput is boun
 
 Prism ships production Dockerfiles for both services and a `docker-compose.yml` for the full stack. One-click and CLI guides for **Railway, Render, Fly.io, and any Kubernetes cluster** are in **[docs/deployment.md](docs/deployment.md)**. The gateway image is published to GHCR on every tagged release.
 
+**Deploy the dashboard in one click** (renders live demo data with no backend required):
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FZshnreza%2Fprism&root-directory=dashboard&project-name=prism-dashboard&repository-name=prism-dashboard)
+
 ## 🗺️ Roadmap
 
 - **v1.1** — streaming (SSE) responses, semantic caching (embedding similarity), OpenAI `/embeddings` proxy
