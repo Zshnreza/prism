@@ -1,0 +1,69 @@
+# One command to run the whole Prism stack locally:
+#   docker compose up
+#
+# Brings up: the gateway, Postgres (ledger), Redis (cache + rate limiting) and
+# the Next.js dashboard. Set your provider keys in .env first (see .env.example).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: prism
+      POSTGRES_PASSWORD: prism
+      POSTGRES_DB: prism
+    ports:
+      - "5432:5432"
+    volumes:
+      - prism_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prism"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - prism_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8000:8000"
+    environment:
+      PRISM_ENVIRONMENT: production
+      PRISM_DATABASE_URL: postgresql+asyncpg://prism:prism@postgres:5432/prism
+      PRISM_REDIS_URL: redis://redis:6379/0
+      PRISM_MASTER_KEY: ${PRISM_MASTER_KEY:-change-me-in-production}
+      PRISM_OPENAI_API_KEY: ${PRISM_OPENAI_API_KEY:-}
+      PRISM_ANTHROPIC_API_KEY: ${PRISM_ANTHROPIC_API_KEY:-}
+      PRISM_GEMINI_API_KEY: ${PRISM_GEMINI_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      # Server-side calls from the dashboard to the gateway use the service name.
+      PRISM_GATEWAY_URL: http://gateway:8000
+      PRISM_ADMIN_KEY: ${PRISM_MASTER_KEY:-change-me-in-production}
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+volumes:
+  prism_pgdata:
+  prism_redisdata:
