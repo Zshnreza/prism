@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Multi-stage build: a slim, non-root production image for the Prism gateway.
 
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 WORKDIR /build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY pyproject.toml README.md ./
@@ -9,7 +9,7 @@ COPY prism ./prism
 # Build a wheel with the production extras (postgres + redis + metrics).
 RUN pip install --upgrade pip build && pip wheel --wheel-dir /wheels ".[all]"
 
-FROM python:3.12-slim AS runtime
+FROM python:3.14-slim AS runtime
 LABEL org.opencontainers.image.title="Prism Gateway" \
       org.opencontainers.image.description="Open-source LLM gateway & observability plane" \
       org.opencontainers.image.source="https://github.com/Zshnreza/prism" \
