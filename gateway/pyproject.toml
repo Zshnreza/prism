@@ -34,7 +34,7 @@ dependencies = [
 postgres = ["asyncpg>=0.29"]
 sqlite = ["aiosqlite>=0.20"]
 redis = ["redis>=5.0"]
-metrics = ["prometheus-client>=0.20"]
+metrics = ["prometheus-client>=0.26.0"]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
